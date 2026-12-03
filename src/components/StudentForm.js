@@ -140,17 +140,39 @@ function StudentForm() {
               onChange={handleChange}
               required
             >
-              <option value="">Select Course</option>
-              <option value="BCA">BCA</option>
-              <option value="BSc Computer Science">
-                BSc Computer Science
-              </option>
-              <option value="BCom">BCom</option>
-              <option value="BA">BA</option>
-              <option value="BSc">BSc</option>
-              <option value="MCA">MCA</option>
-              <option value="MBA">MBA</option>
-            </select>
+             <optgroup label="UG Courses">
+    <option value="BA English">BA English</option>
+    <option value="BA Tamil">BA Tamil</option>
+    <option value="BSc Computer Science">BSc Computer Science</option>
+    <option value="BSc Mathematics">BSc Mathematics</option>
+    <option value="BSc Physics">BSc Physics</option>
+    <option value="BSc Chemistry">BSc Chemistry</option>
+    <option value="BCA">BCA</option>
+    <option value="BCom">BCom</option>
+    <option value="BCom CA">BCom CA</option>
+    <option value="BBA">BBA</option>
+    <option value="BE Computer Science">BE Computer Science</option>
+    <option value="BTech IT">BTech IT</option>
+  </optgroup>
+
+  <optgroup label="PG Courses">
+    <option value="MCA">MCA</option>
+    <option value="MBA">MBA</option>
+    <option value="MSc Computer Science">MSc Computer Science</option>
+    <option value="MSc Mathematics">MSc Mathematics</option>
+    <option value="MCom">MCom</option>
+    <option value="MA English">MA English</option>
+    <option value="MTech IT">MTech IT</option>
+  </optgroup>
+
+  <optgroup label="Medical Courses">
+    <option value="MBBS">MBBS</option>
+    <option value="BDS">BDS</option>
+    <option value="BSc Nursing">BSc Nursing</option>
+    <option value="B.Pharm">B.Pharm</option>
+    <option value="BPT">BPT</option>
+  </optgroup>
+</select>
           </div>
 
           {}
