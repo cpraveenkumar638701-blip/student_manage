@@ -1,9 +1,11 @@
 import "./../About.css";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 function About(){
     
-    const handleViewMore = () => {
-    window.open("https://schoolmanagementsystem.co.in/pages/software/india/");
+   const navigate = useNavigate();
+  const handleViewMore = () => {
+    navigate("/StudentForm");
   };
     return(
         <section id="About">
@@ -44,7 +46,7 @@ function About(){
             </ul>
             </div>
             <div id="z3">
-                <button onClick={handleViewMore} >view More</button>
+                <button onClick={handleViewMore} >Add Students</button>
             </div>
         </div>
         </section>

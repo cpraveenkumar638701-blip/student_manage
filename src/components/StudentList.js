@@ -1,100 +1,121 @@
-import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "./../StudentList.css";
 
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import "./../StudentList.css";
+import Navbar from "../components/Navbar";
 function StudentList() {
   const [students, setStudents] = useState([]);
 
-  const navigate = useNavigate();
+  // Load students from localStorage
+  const loadStudents = () => {
+    const savedStudents =
+      JSON.parse(localStorage.getItem("students")) || [];
 
+    setStudents(savedStudents);
+  };
+
+  // Load when page opens
   useEffect(() => {
     loadStudents();
   }, []);
 
-  const loadStudents = () => {
-    const data =
-      JSON.parse(localStorage.getItem("students")) || [];
-    setStudents(data);
-  };
+  // Delete one student
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this student?")) {
+      const updatedStudents = students.filter(
+        (student) => student.id !== id
+      );
 
-  const handleDelete = (index) => {
-    if (window.confirm("Are you sure?")) {
-      let data =
-        JSON.parse(localStorage.getItem("students")) || [];
+      localStorage.setItem(
+        "students",
+        JSON.stringify(updatedStudents)
+      );
 
-      data.splice(index, 1);
-
-      localStorage.setItem("students", JSON.stringify(data));
-
-      loadStudents();
+      setStudents(updatedStudents);
     }
   };
 
-  const handleUpdate = (index) => {
-    navigate(`/StudentForm?index=${index}`);
+  // Delete all students
+  const handleClearAll = () => {
+    if (window.confirm("Are you sure you want to delete all students?")) {
+      localStorage.removeItem("students");
+      setStudents([]);
+    }
   };
 
   return (
-    <div className="container">
-      <h2>Student Details</h2>
+    <div class="StudentList">
+  <Navbar/>
+      <h1>Student Details</h1>
 
-      <Link to="/StudentForm">
-        <button>Add Student</button>
+      {/* Add Student Button */}
+      <Link to="/studentform" className="add-student-btn">
+         Add Student
       </Link>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Roll No</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Course</th>
-            <th>Gender</th>
-            <th>Address</th>
-            <th>Edit</th>
-            <th>Delete</th>
-          </tr>
-        </thead>
+      {/* Clear All Button */}
+      {students.length > 0 && (
+        <button
+          className="clear-btn"
+          onClick={handleClearAll}
+        >
+          Clear All
+        </button>
+      )}
 
-        <tbody>
-          {students.length > 0 ? (
-            students.map((item, index) => (
-              <tr key={index}>
-                <td>{item.name}</td>
-                <td>{item.rollNo}</td>
-                <td>{item.email}</td>
-                <td>{item.phone}</td>
-                <td>{item.course}</td>
-                <td>{item.gender}</td>
-                <td>{item.address}</td>
+      {/* Student Table */}
+      <div className="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Gender</th>
+              <th>DOB</th>
+              <th>Course</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
 
-                <td>
-                  <button
-                    onClick={() => handleUpdate(index)}
-                  >
-                    Update
-                  </button>
-                </td>
-                <td>
-                      <button
-                    onClick={() => handleDelete(index)}
-                    style={{ marginLeft: "10px" }}
-                  >
-                    Delete
-                  </button>
+          <tbody>
+            {students.length > 0 ? (
+              students.map((student, index) => (
+                <tr key={student.id}>
+                  <td>{index + 1}</td>
+                  <td>{student.name}</td>
+                  <td>{student.email}</td>
+                  <td>{student.phone}</td>
+                  <td>{student.gender}</td>
+                  <td>{student.dob}</td>
+                  <td>{student.course}</td>
+                  <td>{student.address}</td>
+                  <td>
+                    <button
+                      className="delete-btn"
+                      onClick={() => handleDelete(student.id)}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="9" className="no-data">
+                  No students registered yet.
                 </td>
               </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan="8">No Student Found</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+            )}
+          </tbody>
+        </table>
+      </div>
+
     </div>
   );
 }
 
 export default StudentList;
+
